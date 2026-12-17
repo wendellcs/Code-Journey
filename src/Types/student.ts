@@ -5,6 +5,7 @@ export type Student = {
     first_name: string
     last_name: string
     current_module: string
+    is_graduated?: boolean
     tag: string | null
     age: number
     class_id: string

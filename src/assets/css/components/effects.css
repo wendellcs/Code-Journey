@@ -6,3 +6,10 @@
         @apply w-3 h-20 bg-white absolute -left-3 rotate-30 -top-10 animate-shine
     }
 }
+
+@layer utilities {
+    .profile-background-footer-fade {
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%);
+    }
+}

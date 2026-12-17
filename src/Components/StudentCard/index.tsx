@@ -3,7 +3,8 @@ import axios from 'axios';
 
 import type { Student, StudentSkillBasicData } from '../../Types/student';
 import { iconMap, type IconName } from '../../Utilities/iconMap';
-import { images } from '../../Utilities/profileImages';
+import { getProfileImage } from '../../Utilities/profileImages';
+import { Link } from 'react-router-dom';
 
 type StudentCardProps = {
     studentData: Student
@@ -60,9 +61,15 @@ export const StudentCard = ({ studentData }: StudentCardProps) => {
             <div className='bg-student-card-background z-2 relative p-6 rounded-3xl grid grid-cols-[1fr_1fr_1fr] max-md:grid-cols-2 max-sm:grid-cols-1'>
                 <div className='max-md:col-span-2 max-md:max-w-70 max-md:mx-auto max-md:mb-8 max-sm:col-span-1'>
                     <div className='rounded-2xl p-0.5 max-w-60 min-w-50 bg-secondary-gradient mx-auto'>
-                        <img src={images[Math.floor(Math.random() * images.length)]} className='w-full max-w-75 aspect-square rounded-2xl' alt="Imagem do aluno" />
+                        <img src={getProfileImage(studentData.id)} className='w-full max-w-75 aspect-square rounded-2xl' alt="Imagem do aluno" />
                     </div>
                     <h3 className='mt-4 text-3xl'>{studentData.first_name + ' ' + studentData.last_name}</h3>
+                    <Link
+                        to={`/profile/${studentData.id}`}
+                        className='mt-3 inline-flex rounded-lg border border-purple-400/30 px-4 py-2 text-sm text-purple-200 transition hover:bg-purple-500/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300'
+                    >
+                        Ver perfil
+                    </Link>
                 </div>
 
                 <div className='flex flex-col text-left gap-5 ml-2 max-md:col-end-2 max-md:text-center max-md:ml-0 max-sm:col-end-auto max-sm:mb-8'>
